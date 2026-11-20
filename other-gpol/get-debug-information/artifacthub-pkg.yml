@@ -15,6 +15,10 @@ keywords:
 readme: |
   This policy generates a job which gathers troubleshooting data (including logs, kubectl describe output and events from the namespace) from pods that are in CrashLoopBackOff and have 3 restarts. This data can further be used to automatically create a Jira issue using some kind of automation or another Kyverno policy. For more information on the image used in this policy in addition to the necessary RBAC resources required in order for this policy to operate, see the documentation at https://github.com/nirmata/SRE-Operational-Usecases/tree/main/get-troubleshooting-data/get-debug-data.
 
+  Note:
+  - This policy will not trigger on a default Kyverno installation because Pod status updates originate from `system:nodes`, which is in Kyverno's default `excludeGroups`. You must remove `system:nodes` from `excludeGroups` in the Kyverno configuration for this policy to process `pods/status` updates.
+  - The generated debug Job requires a ServiceAccount named `get-debug-data-sa` in each target namespace with sufficient permissions to collect debug data.
+
   Refer to the documentation for more details on Kyverno annotations: https://artifacthub.io/docs/topics/annotations/kyverno/
 annotations:
   kyverno/category: "Other"
