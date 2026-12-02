@@ -57,6 +57,7 @@ spec:
               })
             }),
             "spec": dyn({
+              "ttlSecondsAfterFinished": dyn(3600),
               "template": dyn({
                 "metadata": dyn({
                   "labels": dyn({
