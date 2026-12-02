@@ -9,7 +9,6 @@ resources:
 results:
   - isMutatingPolicy: true
     kind: Node
-    patchedResources: patchedResource.yaml
     policy: cordon-and-drain-node
     resources:
       - node-1

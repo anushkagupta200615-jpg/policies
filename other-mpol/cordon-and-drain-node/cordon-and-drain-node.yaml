@@ -29,9 +29,7 @@ spec:
         resources: ["nodes"]
   variables:
     - name: timeAdded
-      expression: >-
-        has(object.metadata.annotations) && 'test.kyverno.io/time' in object.metadata.annotations ?
-        object.metadata.annotations['test.kyverno.io/time'] : string(time.now())
+      expression: string(time.now())
   mutations:
     - patchType: JSONPatch
       jsonPatch:

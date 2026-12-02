@@ -19,4 +19,4 @@ annotations:
   kyverno/category: "Other"
   kyverno/kubernetesVersion: "1.26"
   kyverno/subject: "Node"
-digest: 19a5c20efe70feb16e361c52160ead32edca7f0586330784927c6116e4e7401a
+digest: e8f69dbff86673e35e9091ec71949a650a774c7ee3add295806dd964f52d4916
